@@ -1,0 +1,111 @@
+version: "3"
+services:
+  valheim2456:
+    image: mbround18/valheim:latest
+    restart: unless-stopped
+    user: "1000:1000"
+    ports:
+      - 2456:2456/udp
+      - 2457:2457/udp
+      - 2458:2458/udp
+    environment:
+      PUID: 1000
+      PGID: 1000
+      PORT: 2456
+      NAME: "Replay 2026"
+      WORLD: "replay2026"
+      PASSWORD: "${PASSWORD_2456}"
+      TZ: "America/Denver"
+      PUBLIC: 0
+      AUTO_UPDATE: 1
+      AUTO_UPDATE_SCHEDULE: "0 1 * * *"
+      AUTO_UPDATE_PAUSE_WITH_PLAYERS: 1
+      AUTO_BACKUP: 1
+      AUTO_BACKUP_SCHEDULE: "*/15 * * * *"
+      AUTO_BACKUP_REMOVE_OLD: 1
+      AUTO_BACKUP_DAYS_TO_LIVE: 14
+      AUTO_BACKUP_ON_UPDATE: 1
+      AUTO_BACKUP_ON_SHUTDOWN: 1
+      UPDATE_ON_STARTUP: 0
+      MODIFIERS: raids=none,portals=casual,deathpenalty=casual
+    volumes:
+      - ./server2456/saves:/home/steam/.config/unity3d/IronGate/Valheim
+      - ./server2456/server:/home/steam/valheim
+      - ./server2456/backups:/home/steam/backups
+  valheim2556:
+    image: mbround18/valheim:latest
+    restart: unless-stopped
+    user: "1000:1000"
+    ports:
+      - 2556:2556/udp
+      - 2557:2557/udp
+      - 2558:2558/udp
+    environment:
+      PUID: 1000
+      PGID: 1000
+      PORT: 2556
+      NAME: "Maddies World"
+      WORLD: "Dedicated"
+      PASSWORD: "${PASSWORD_2556}"
+      TZ: "America/Denver"
+      PUBLIC: 0
+      AUTO_UPDATE: 1
+      AUTO_UPDATE_SCHEDULE: "0 1 * * *"
+      AUTO_UPDATE_PAUSE_WITH_PLAYERS: 1
+      AUTO_BACKUP: 1
+      AUTO_BACKUP_SCHEDULE: "5,20,35,50 * * * *"
+      AUTO_BACKUP_REMOVE_OLD: 1
+      AUTO_BACKUP_DAYS_TO_LIVE: 14
+      AUTO_BACKUP_ON_UPDATE: 1
+      AUTO_BACKUP_ON_SHUTDOWN: 1
+      UPDATE_ON_STARTUP: 0
+      MODIFIERS: raids=none,portals=casual,deathpenalty=casual
+    volumes:
+      - ./server2556/saves:/home/steam/.config/unity3d/IronGate/Valheim
+      - ./server2556/server:/home/steam/valheim
+      - ./server2556/backups:/home/steam/backups
+  valheim2656:
+    image: mbround18/valheim:latest
+    restart: unless-stopped
+    user: "1000:1000"
+    ports:
+      - 2656:2656/udp
+      - 2657:2657/udp
+      - 2658:2658/udp
+    environment:
+      PUID: 1000
+      PGID: 1000
+      PORT: 2656
+      NAME: "Italia"
+      WORLD: "Dedicated"
+      PASSWORD: "${PASSWORD_2656}"
+      TZ: "America/Denver"
+      PUBLIC: 0
+      AUTO_UPDATE: 1
+      AUTO_UPDATE_SCHEDULE: "0 1 * * *"
+      AUTO_UPDATE_PAUSE_WITH_PLAYERS: 1
+      AUTO_BACKUP: 1
+      AUTO_BACKUP_SCHEDULE: "10,25,40,55 * * * *"
+      AUTO_BACKUP_REMOVE_OLD: 1
+      AUTO_BACKUP_DAYS_TO_LIVE: 14
+      AUTO_BACKUP_ON_UPDATE: 1
+      AUTO_BACKUP_ON_SHUTDOWN: 1
+      UPDATE_ON_STARTUP: 0
+      MODIFIERS: raids=none,portals=casual,deathpenalty=casual
+    volumes:
+      - ./server2656/saves:/home/steam/.config/unity3d/IronGate/Valheim
+      - ./server2656/server:/home/steam/valheim
+      - ./server2656/backups:/home/steam/backups
+  valheim-backup:
+    build: ./images/backup
+    restart: unless-stopped
+    environment:
+      S3_BUCKET: "muller-backups"
+      S3_ENDPOINT: "https://fsn1.your-objectstorage.com"
+      S3_REGION: "fsn1"
+      S3_ACCESS_KEY: "${S3_ACCESS_KEY}"
+      S3_SECRET_KEY: "${S3_SECRET_KEY}"
+      SCHEDULE: "2456@03:30 2556@04:00 2656@19:00"
+      TZ: "America/Denver"
+    volumes:
+      - ./:/valheim:ro
