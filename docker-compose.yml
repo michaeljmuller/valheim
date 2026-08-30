@@ -31,7 +31,7 @@ services:
     volumes:
       - ./server2456/saves:/home/steam/.config/unity3d/IronGate/Valheim
       - ./server2456/server:/home/steam/valheim
-      - ./server2456/backups:/home/steam/backups
+      - ./backups/server2456:/home/steam/backups
   valheim2556:
     image: mbround18/valheim:latest
     restart: unless-stopped
@@ -63,7 +63,7 @@ services:
     volumes:
       - ./server2556/saves:/home/steam/.config/unity3d/IronGate/Valheim
       - ./server2556/server:/home/steam/valheim
-      - ./server2556/backups:/home/steam/backups
+      - ./backups/server2556:/home/steam/backups
   valheim2656:
     image: mbround18/valheim:latest
     restart: unless-stopped
@@ -95,7 +95,7 @@ services:
     volumes:
       - ./server2656/saves:/home/steam/.config/unity3d/IronGate/Valheim
       - ./server2656/server:/home/steam/valheim
-      - ./server2656/backups:/home/steam/backups
+      - ./backups/server2656:/home/steam/backups
   valheim-backup:
     build: ./images/backup
     restart: unless-stopped
