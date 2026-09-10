@@ -1,9 +1,7 @@
-version: "3"
 services:
   valheim2456:
     image: mbround18/valheim:latest
     restart: unless-stopped
-    user: "1000:1000"
     ports:
       - 2456:2456/udp
       - 2457:2457/udp
@@ -32,10 +30,11 @@ services:
       - ./server2456/saves:/home/steam/.config/unity3d/IronGate/Valheim
       - ./server2456/server:/home/steam/valheim
       - ./backups/server2456:/home/steam/backups
+    stop_signal: SIGINT
+    stop_grace_period: 2m
   valheim2556:
     image: mbround18/valheim:latest
     restart: unless-stopped
-    user: "1000:1000"
     ports:
       - 2556:2556/udp
       - 2557:2557/udp
@@ -64,10 +63,11 @@ services:
       - ./server2556/saves:/home/steam/.config/unity3d/IronGate/Valheim
       - ./server2556/server:/home/steam/valheim
       - ./backups/server2556:/home/steam/backups
+    stop_signal: SIGINT
+    stop_grace_period: 2m
   valheim2656:
     image: mbround18/valheim:latest
     restart: unless-stopped
-    user: "1000:1000"
     ports:
       - 2656:2656/udp
       - 2657:2657/udp
@@ -96,6 +96,8 @@ services:
       - ./server2656/saves:/home/steam/.config/unity3d/IronGate/Valheim
       - ./server2656/server:/home/steam/valheim
       - ./backups/server2656:/home/steam/backups
+    stop_signal: SIGINT
+    stop_grace_period: 2m
   valheim-backup:
     build: ./images/backup
     restart: unless-stopped
